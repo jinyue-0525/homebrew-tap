@@ -1,12 +1,12 @@
 class Il < Formula
   desc "Local Java and Kotlin code intelligence for coding agents"
   homepage "https://github.com/jinyue-0525/il"
-  version "0.1.0"
+  version "0.1.1"
   license "Apache-2.0"
 
   on_arm do
-    url "https://github.com/jinyue-0525/il/releases/download/v0.1.0/il-darwin-arm64.tar.gz"
-    sha256 "0e38a9e8311cf20aa188556e5304952e43debc50c17ae7dd97494705db3b1a80"
+    url "https://github.com/jinyue-0525/il/releases/download/v0.1.1/il-darwin-arm64.tar.gz"
+    sha256 "d467c749dea0dd138984d104c0b3a763de6da341a23e13fc1aa8e88cada402ca"
 
     resource "node" do
       url "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.gz"
@@ -15,8 +15,8 @@ class Il < Formula
   end
 
   on_intel do
-    url "https://github.com/jinyue-0525/il/releases/download/v0.1.0/il-darwin-x64.tar.gz"
-    sha256 "16e8df3def8d88b18815e8db49aecf3a9b7f323d08104935dc4f58c041e122ce"
+    url "https://github.com/jinyue-0525/il/releases/download/v0.1.1/il-darwin-x64.tar.gz"
+    sha256 "a352829416500919b2538bed544b315abd6a2ac86a96ab009f519d2e844e7374"
 
     resource "node" do
       url "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-x64.tar.gz"
