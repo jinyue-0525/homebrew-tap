@@ -1,50 +1,26 @@
 class Il < Formula
-  desc "Local Java and Kotlin code intelligence for coding agents"
+  desc "Local multilingual code intelligence for coding agents"
   homepage "https://github.com/jinyue-0525/il"
-  version "0.1.1"
+  version "0.2.0"
   license "Apache-2.0"
 
   on_arm do
-    url "https://github.com/jinyue-0525/il/releases/download/v0.1.1/il-darwin-arm64.tar.gz"
-    sha256 "d467c749dea0dd138984d104c0b3a763de6da341a23e13fc1aa8e88cada402ca"
-
-    resource "node" do
-      url "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.gz"
-      sha256 "a729e07b7a04780eaf657544ab0a6d6c25a64a06f835cbc4caf50d9fe4126e14"
-    end
+    url "https://github.com/jinyue-0525/il/releases/download/v0.2.0/il-darwin-arm64.tar.gz"
+    sha256 "12b7b0b70dea9c30f3fee0c6381ab5c6da09f5a5314375bac1ad6bf55e0f3ac4"
   end
 
   on_intel do
-    url "https://github.com/jinyue-0525/il/releases/download/v0.1.1/il-darwin-x64.tar.gz"
-    sha256 "a352829416500919b2538bed544b315abd6a2ac86a96ab009f519d2e844e7374"
-
-    resource "node" do
-      url "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-x64.tar.gz"
-      sha256 "584e8ea7a28ae61bd74d550c23883026b6febf7c0def35588a0ff62128875272"
-    end
+    url "https://github.com/jinyue-0525/il/releases/download/v0.2.0/il-darwin-x64.tar.gz"
+    sha256 "60ae7ac71234bacfc88c3d5e582bd8072c61bbeedac909d169695d272dc6a022"
   end
 
   depends_on :macos
 
   def install
-    libexec.install Dir["*"]
-    # Homebrew rewrites Mach-O install names, which must fit the original header.
-    arch = Hardware::CPU.arm? ? "ARM64" : "X64"
-    %w[java kotlin].each do |language|
-      grammar = libexec/"node_modules/@ast-grep/lang-#{language}"
-      (libexec/language).install grammar/"prebuilds/prebuild-macOS-#{arch}/parser.so"
-      rm_r grammar/"prebuilds"
-      grammar.install_symlink libexec/language/"parser.so"
-    end
-    resource("node").stage do
-      (libexec/"runtime").install "bin/node", "LICENSE"
-    end
-    (bin/"il").write_env_script libexec/"bin/il",
-      PATH: "#{libexec}/runtime:$PATH",
-      IL_INSTALL_METHOD: "brew"
+    bin.install "il"
   end
 
-  def caveats
-    "Run il doctor to provision the language servers and the Codex and Claude Code skills."
+  def post_install
+    system bin/"il", "setup", "--server", "brew"
   end
 end
